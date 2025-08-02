@@ -1,0 +1,41 @@
+radio_dir: D:\20250126-wxCi
+intra_mask_id: 1
+extractor_settings: ./custom_settings/exampleMR.yaml
+task_column: label
+clinic_file: Z:\20250126-wxCi\Clinical.csv
+dataset_column: group
+ml_models:
+#   - LR
+#   - KNN
+  - RandomForest
+  - ExtraTrees
+#   - XGBoost
+  - LightGBM
+  - SVM
+modals: [DWI, T2WI]
+subsets: [train, val, test]
+label_mapping:
+  0: Negative
+  1: Positive
+
+label_file: group.csv
+  
+summary_models: [Clinical, Intra, Peri1mm, Peri2mm, Peri3mm, Peri4mm, Peri5mm, Ensemble, MIL]
+sel_model:
+  Clinical: RandomForest
+  Intra: RandomForest
+  Peri1mm: ExtraTrees
+  Peri2mm: ExtraTrees
+  Peri3mm: RandomForest
+  Peri4mm: SVM
+  Peri5mm: RandomForest
+  Ensemble: mean
+  MIL: ExtraTrees
+
+metric_spec: AUC
+metric_spec_ids: 
+metric_spec_agg: mean
+display_metric: True
+
+display.fontsize: 12
+DISABLE_VIDEO: True
